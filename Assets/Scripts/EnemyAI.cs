@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyAI : MonoBehaviour
@@ -7,7 +5,9 @@ public class EnemyAI : MonoBehaviour
     [Header("Pengaturan Musuh")]
     public float moveSpeed = 3f;
 
-    // Untuk menyimpan referensi ke pemain agar bisa dikejar
+    [Header("Suara")]
+    public AudioClip playerDeathSound; // Suara saat pemain tertabrak
+
     private Transform playerTransform;
     private Rigidbody2D rb;
     private Vector2 movement;
@@ -56,14 +56,16 @@ public class EnemyAI : MonoBehaviour
     // Fungsi ini dipanggil ketika musuh bersentuhan dengan objek fisika lain
     void OnCollisionEnter2D(Collision2D collision)
     {
-        // Cek apakah yang ditabrak adalah pemain (One-Hit Kill)
         if (collision.gameObject.CompareTag("Player"))
         {
-            // Hancurkan pemain
+            // Mainkan suara kematian pemain di lokasi tabrakan
+            if (playerDeathSound != null)
+            {
+                AudioSource.PlayClipAtPoint(playerDeathSound, Camera.main.transform.position);
+            }
+
             Destroy(collision.gameObject);
 
-            // Panggil fungsi Game Over di GameManager
-            // Karena ini untuk anak-anak, kita gunakan cara paling sederhana untuk mencari GameManager
             FindObjectOfType<GameManager>().GameOver();
         }
     }

@@ -679,6 +679,7 @@ MonoBehaviour:
   firePoint: {fileID: 165601586}
   bulletPrefab: {fileID: 7295227661450369017, guid: 59af2e0f42c78b14998b07d4b0734c43, type: 3}
   bulletForce: 20
+  shootSound: {fileID: 0}
 --- !u!1 &1894647880
 GameObject:
   m_ObjectHideFlags: 0

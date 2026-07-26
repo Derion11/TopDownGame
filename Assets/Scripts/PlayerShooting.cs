@@ -1,16 +1,14 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerShooting : MonoBehaviour
 {
     [Header("Pengaturan Menembak")]
-    // Titik awal peluru keluar (biasanya diletakkan di ujung senjata)
     public Transform firePoint;
-    // Menyimpan Prefab peluru yang akan ditembakkan
     public GameObject bulletPrefab;
-    // Kekuatan dorongan peluru
     public float bulletForce = 20f;
+
+    [Header("Suara")]
+    public AudioClip shootSound; // Wadah untuk kaset suara tembakan
 
     void Update()
     {
@@ -23,7 +21,12 @@ public class PlayerShooting : MonoBehaviour
 
     void Shoot()
     {
-        // 1. Mencetak/memunculkan peluru baru di posisi dan rotasi yang sama dengan FirePoint
+        // Memainkan suara tembakan tepat di posisi pemain
+        if (shootSound != null)
+        {
+            AudioSource.PlayClipAtPoint(shootSound, Camera.main.transform.position);
+        }
+
         GameObject bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
 
         // 2. Mengambil komponen fisika dari peluru yang baru saja dicetak
